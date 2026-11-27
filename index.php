@@ -18,8 +18,8 @@
     <meta name="keywords" content="LearnLoop, EdTech, education technology, careers, jobs, web developer, web designer, accessible learning, inclusive education, online learning, recruitment">
     <meta name="author" content="Tran Dang Le Quan">
     <title>LearnLoop</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/index.css">
     <link rel="icon" href="images/favicon.jpg">
 
     <style>

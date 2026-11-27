@@ -19,8 +19,8 @@
   <meta name="keywords" content="LearnLoop, About Us, web team, COS10026, group project, EdTech">
   <meta name="author" content="Nguyen Minh Kiet">
   <title>About Us | LearnLoop</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/about.css">
   <link rel="icon" href="images/favicon.jpg">
 </head>
 

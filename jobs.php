@@ -17,7 +17,7 @@
   <meta name="keywords" content="LearnLoop, EdTech jobs, front-end developer, UX designer, accessibility, careers">
   <meta name="author" content="Nguyen Minh Tuan">
   <title>Careers | LearnLoop</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles/styles.css">
 
   <!-- Embedded CSS (page-specific): styles the reference number badge used only on this page -->
   <style>

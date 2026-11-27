@@ -14,7 +14,7 @@
   <meta name="keywords" content="Group 2 Assessment, Job Application, Apply, EdTech">
   <meta name="author" content="Nguyen Minh Tuan">
   <title>Job Application | Group 2 Assessment</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles/styles.css">
 </head>
 
 <body>
