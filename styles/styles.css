@@ -1,7 +1,7 @@
 /*
   File:    styles.css
   Project: COS10026 Assessment 2 – Group 2 Assessment
-  Order:   shared styles, jobs.html styles, responsive rules
+  Order:   shared styles, jobs.php styles, responsive rules
 */
 
 /* ===== SHARED: colours and base ===== */
@@ -126,7 +126,7 @@ nav a[aria-current="page"] {
   color: #FFFFFF;
 }
 
-/* ===== JOBS PAGE (jobs.html) ===== */
+/* ===== JOBS PAGE (jobs.php) ===== */
 
 /* ID selector: centre the page content */
 #main.jobs-page {

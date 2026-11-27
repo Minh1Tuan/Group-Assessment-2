@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  File:        jobs.html
+  File:        jobs.php
   Project:     COS10026 Assessment 2 – Applied Web Project Part 1
   Company:     LearnLoop (G04 – Educational Technology)
   Author:      Nguyen Minh Tuan (105943126)
@@ -36,14 +36,14 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <p class="brand"><a href="index.html"><img src="images/brandicon.png" alt="LearnLoop home"></a></p>
+    <p class="brand"><a href="index.php"><img src="images/brandicon.png" alt="LearnLoop home"></a></p>
     <!-- Common navigation menu (same on every page) -->
     <nav aria-label="Main">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="jobs.html" aria-current="page">Jobs</a></li>
-        <li><a href="apply.html">Apply</a></li>
-        <li><a href="about.html">About Us</a></li>
+        <li><a href="index.php">Home</a></li>
+        <li><a href="jobs.php" aria-current="page">Jobs</a></li>
+        <li><a href="apply.php">Apply</a></li>
+        <li><a href="about.php">About Us</a></li>
       </ul>
     </nav>
   </header>
@@ -73,7 +73,7 @@
       <h3>How to apply</h3>
       <ol>
         <li>Note the job reference number.</li>
-        <li>Complete our <a href="apply.html">online application</a>.</li>
+        <li>Complete our <a href="apply.php">online application</a>.</li>
         <li>We will reply within 10 business days.</li>
       </ol>
     </aside>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  File:         apply.html
+  File:         apply.php
   Project:      COS10026 Assessment 2 – Applied Web Project Part 1
   Company:      Group 2 Assessment (G04 – Educational Technology)
   Author:       Vo Nguyen Trung Nhan (106681032)
@@ -22,14 +22,14 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <p class="brand"><a href="index.html"><img src="images/brandicon.png" alt="LearnLoop home"></a></p>
+    <p class="brand"><a href="index.php"><img src="images/brandicon.png" alt="LearnLoop home"></a></p>
     <!-- Common navigation menu -->
     <nav aria-label="Main">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="jobs.html">Jobs</a></li>
-        <li><a href="apply.html" aria-current="page">Apply</a></li>
-        <li><a href="about.html">About Us</a></li>
+        <li><a href="index.php">Home</a></li>
+        <li><a href="jobs.php">Jobs</a></li>
+        <li><a href="apply.php" aria-current="page">Apply</a></li>
+        <li><a href="about.php">About Us</a></li>
       </ul>
     </nav>
   </header>

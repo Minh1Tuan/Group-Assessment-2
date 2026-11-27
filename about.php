@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  File:         about.html
+  File:         about.php
   Project:      COS10026 Assessment 2 – Applied Web Project Part 1
   Company:      LearnLoop (Group 2 Assessment, G04 – Educational Technology)
   Author:       Nguyen Minh Kiet (104972679)
@@ -29,14 +29,14 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <p class="brand"><a href="index.html"><img src="images/brandicon.png" alt="LearnLoop home"></a></p>
+    <p class="brand"><a href="index.php"><img src="images/brandicon.png" alt="LearnLoop home"></a></p>
     <!-- Common navigation menu (same on every page) -->
     <nav aria-label="Main">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="jobs.html">Jobs</a></li>
-        <li><a href="apply.html">Apply</a></li>
-        <li><a href="about.html" aria-current="page">About Us</a></li>
+        <li><a href="index.php">Home</a></li>
+        <li><a href="jobs.php">Jobs</a></li>
+        <li><a href="apply.php">Apply</a></li>
+        <li><a href="about.php" aria-current="page">About Us</a></li>
       </ul>
     </nav>
   </header>
@@ -132,25 +132,25 @@
             <tr>
               <th scope="row">Nguyễn Minh Tuấn</th>
               <td>Backend, Jobs page</td>
-              <td><code>jobs.html</code></td>
+              <td><code>jobs.php</code></td>
               <td><code>main</code></td>
             </tr>
             <tr>
               <th scope="row">Trần Đặng Lê Quân</th>
               <td>Home page, submissions</td>
-              <td><code>index.html</code></td>
+              <td><code>index.php</code></td>
               <td><code>Quan</code></td>
             </tr>
             <tr>
               <th scope="row">Võ Nguyễn Trung Nhân</th>
               <td>Apply page</td>
-              <td><code>apply.html</code></td>
+              <td><code>apply.php</code></td>
               <td><code>nhan</code></td>
             </tr>
             <tr>
               <th scope="row">Nguyễn Minh Kiệt</th>
               <td>About Us, discussion board</td>
-              <td><code>about.html</code></td>
+              <td><code>about.php</code></td>
               <td><code>Kiet</code></td>
             </tr>
           </tbody>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  File:        index.html
+  File:        index.php
   Project:     COS10026 Assessment 2 – Applied Web Project Part 1
   Company:     Group 2 Assessment (G04 – Educational Technology)
   Author:      Tran Dang Le Quan (106215761)
@@ -35,10 +35,10 @@
         </p>
         <nav>
             <ul>
-                <li><a href="index.html" aria-current="page">Home</a></li>
-                <li><a href="jobs.html" >Jobs</a></li>
-                <li><a href="apply.html">Apply</a></li>
-                <li><a href="about.html">About Us</a></li>
+                <li><a href="index.php" aria-current="page">Home</a></li>
+                <li><a href="jobs.php" >Jobs</a></li>
+                <li><a href="apply.php">Apply</a></li>
+                <li><a href="about.php">About Us</a></li>
             </ul>
         </nav>
     </header>
@@ -54,7 +54,7 @@
                 <p>
                     LearnLoop is a Melbourne-based EdTech company creating digital learning tools that work for every student, whatever their ability, device or location. We're looking for web developers and designers who care about inclusive design and want their work to make learning easier for thousands of students across Australia and beyond.
                 </p>
-                <a class="button" href="jobs.html">View Open Positions</a>
+                <a class="button" href="jobs.php">View Open Positions</a>
             </div>
             <img class="hero-image" src="images/background_kids.png" alt="Students of different ages using laptops and tablets in a bright classroom.">
         </section>
@@ -124,7 +124,7 @@
         <!-- Search bar -->
         <section class="search" id="search">
             <h2>Find Your Role</h2>
-            <form action="jobs.html" method="get">
+            <form action="jobs.php" method="get">
                 <label for="job-search">Search jobs by keyword or team</label>
                 <input type="search" id="job-search" name="q" placeholder="e.g. front-end, designer">
                 <button type="submit">Search</button>
