@@ -2,5 +2,5 @@
 $host = "localhost";
 $user = "root";
 $pass = "";
-$database = "";
+$database = "learnloop_db";
 ?>
