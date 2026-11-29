@@ -1,14 +1,69 @@
-<!DOCTYPE html>
-<!--
+<?php
+/*
   File:        jobs.php
-  Project:     COS10026 Assessment 2 – Applied Web Project Part 1
+  Project:     COS10026 Assessment – Applied Web Project Part 2
   Company:     LearnLoop (G04 – Educational Technology)
   Author:      Nguyen Minh Tuan (105943126)
-  Description: Position descriptions for current vacancies.
+  Description: Position descriptions for current vacancies, loaded from the
+               jobs table, with a search bar that queries the database.
   Acknowledgements:
     - Page structure and content drafted with help from Claude (Anthropic GenAI), then reviewed and edited by the author.
     - Salary ranges informed by publicly advertised Australian EdTech roles (e.g. SEEK, 2026).
--->
+*/
+require_once "db_connect.inc";
+
+// Escape text for safe output inside HTML
+function e(string $text): string
+{
+    return htmlspecialchars($text, ENT_QUOTES, "UTF-8");
+}
+
+// Turn a one-item-per-line field into <li> elements
+function list_items(string $text): string
+{
+    $html = "";
+    foreach (preg_split("/\r\n|\n/", trim($text)) as $item) {
+        if (trim($item) !== "") {
+            $html .= "          <li>" . e(trim($item)) . "</li>\n";
+        }
+    }
+    return $html;
+}
+
+$search = trim($_GET["q"] ?? "");
+$jobs = [];
+$db_error = false;
+
+try {
+    $conn = db_connect();
+    if (!$conn) {
+        throw new mysqli_sql_exception("No database connection");
+    }
+
+    if ($search === "") {
+        $result = $conn->query("SELECT * FROM jobs ORDER BY job_ref");
+    } else {
+        // Prepared statement: the search text is never pasted into the SQL
+        $like = "%" . $search . "%";
+        $stmt = $conn->prepare(
+            "SELECT * FROM jobs
+             WHERE job_ref LIKE ? OR title LIKE ? OR location LIKE ? OR reports_to LIKE ?
+                OR intro LIKE ? OR responsibilities LIKE ? OR essential LIKE ? OR preferable LIKE ?
+             ORDER BY job_ref"
+        );
+        $stmt->bind_param("ssssssss", $like, $like, $like, $like, $like, $like, $like, $like);
+        $stmt->execute();
+        $result = $stmt->get_result();
+    }
+    $jobs = $result->fetch_all(MYSQLI_ASSOC);
+    $conn->close();
+} catch (mysqli_sql_exception $ex) {
+    $db_error = true;
+}
+
+$current_page = "jobs";
+?>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -32,21 +87,7 @@
 </head>
 
 <body>
-  <!-- Skip link lets keyboard and screen reader users jump past the menu -->
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <header class="site-header">
-    <p class="brand"><a href="index.php"><img src="images/brandicon.png" alt="LearnLoop home"></a></p>
-    <!-- Common navigation menu (same on every page) -->
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="index.php">Home</a></li>
-        <li><a href="jobs.php" aria-current="page">Jobs</a></li>
-        <li><a href="apply.php">Apply</a></li>
-        <li><a href="about.php">About Us</a></li>
-      </ul>
-    </nav>
-  </header>
+  <?php include "header.inc"; ?>
 
   <main id="main" class="jobs-page">
     <h1>Join Our Team</h1>
@@ -60,6 +101,17 @@
       We want every learner, whatever their ability or background, to be able to use our platforms.
       We are hiring for the roles below.
     </p>
+
+    <!-- Search bar: sends the keyword to this page and the database is queried -->
+    <form class="job-search" action="jobs.php" method="get" role="search">
+      <label for="search">Search jobs</label>
+      <input type="search" id="search" name="q" value="<?php echo e($search); ?>"
+             placeholder="e.g. developer, UXD42, Figma">
+      <button type="submit">Search</button>
+<?php if ($search !== ""): ?>
+      <a href="jobs.php">Show all jobs</a>
+<?php endif; ?>
+    </form>
 
     <!-- Aside: floated right at 25% width (see styles.css, JOBS PAGE section) -->
     <aside class="jobs-aside" aria-labelledby="why-heading">
@@ -78,35 +130,39 @@
       </ol>
     </aside>
 
-    <!-- ===== Job 1 ===== -->
-    <section class="job" id="job-FED26" aria-labelledby="job1-title">
-      <h2 id="job1-title">Front-End Web Developer</h2>
+<?php if ($db_error): ?>
+    <p class="job-message" role="alert">Sorry, our job listings are unavailable right now. Please try again later.</p>
+<?php elseif ($search !== ""): ?>
+    <p class="job-message" role="status">
+      <?php echo count($jobs); ?> job<?php echo count($jobs) === 1 ? "" : "s"; ?> found for
+      &ldquo;<?php echo e($search); ?>&rdquo;.
+    </p>
+<?php elseif (count($jobs) === 0): ?>
+    <p class="job-message">There are no open positions at the moment. Please check back soon.</p>
+<?php endif; ?>
+
+<?php foreach ($jobs as $job): $ref = e($job["job_ref"]); ?>
+    <!-- ===== Job <?php echo $ref; ?> ===== -->
+    <section class="job" id="job-<?php echo $ref; ?>" aria-labelledby="job-<?php echo $ref; ?>-title">
+      <h2 id="job-<?php echo $ref; ?>-title"><?php echo e($job["title"]); ?></h2>
       <dl class="job-meta">
         <dt>Reference number</dt>
-        <dd><span class="ref-badge">FED26</span></dd>
+        <dd><span class="ref-badge"><?php echo $ref; ?></span></dd>
         <dt>Salary</dt>
-        <dd>$95,000 – $115,000 + super</dd>
+        <dd>$<?php echo number_format($job["salary_min"]); ?> – $<?php echo number_format($job["salary_max"]); ?> + super</dd>
         <dt>Reports to</dt>
-        <dd>Head of Engineering</dd>
+        <dd><?php echo e($job["reports_to"]); ?></dd>
         <dt>Location</dt>
-        <dd>Melbourne (Hawthorn), hybrid</dd>
+        <dd><?php echo e($job["location"]); ?></dd>
       </dl>
-      <img class="job-image" src="images/frontend-developer.svg" width="240" height="160"
-           alt="Illustration of a code editor next to a responsive web page on a phone">
-      <p>
-        Build and maintain the student-facing parts of our learning platform, LearnLoop.
-        You will turn designs into fast, accessible pages that work on any device, including
-        the older laptops and low-bandwidth connections many of our schools rely on.
-      </p>
+      <img class="job-image" src="<?php echo e($job["image"]); ?>" width="240" height="160"
+           alt="<?php echo e($job["image_alt"]); ?>">
+      <p><?php echo e($job["intro"]); ?></p>
 
       <section class="job-detail">
         <h3>Key responsibilities</h3>
         <ul>
-          <li>Develop responsive interfaces using semantic HTML5 and modern CSS.</li>
-          <li>Make sure new features meet WCAG 2.2 level AA.</li>
-          <li>Work with designers and teachers to improve lesson and quiz pages.</li>
-          <li>Review code and write documentation for the front-end team.</li>
-          <li>Fix bugs reported by students, teachers and school IT staff.</li>
+<?php echo list_items($job["responsibilities"]); ?>
         </ul>
       </section>
 
@@ -114,69 +170,16 @@
         <h3>Requirements</h3>
         <h4>Essential</h4>
         <ol>
-          <li>2+ years of professional front-end development experience.</li>
-          <li>Strong HTML5, CSS3 and JavaScript skills.</li>
-          <li>Working knowledge of web accessibility and testing tools (e.g. WAVE, axe).</li>
-          <li>Experience using Git and an agile tool such as Jira.</li>
+<?php echo list_items($job["essential"]); ?>
         </ol>
         <h4>Preferable</h4>
         <ul>
-          <li>Experience with React or Vue.</li>
-          <li>Knowledge of learning management systems such as Moodle or Canvas.</li>
-          <li>A degree in IT, Computer Science or a related field.</li>
+<?php echo list_items($job["preferable"]); ?>
         </ul>
       </section>
     </section>
 
-    <!-- ===== Job 2 ===== -->
-    <section class="job" id="job-UXD42" aria-labelledby="job2-title">
-      <h2 id="job2-title">UX &amp; Accessibility Designer</h2>
-      <dl class="job-meta">
-        <dt>Reference number</dt>
-        <dd><span class="ref-badge">UXD42</span></dd>
-        <dt>Salary</dt>
-        <dd>$100,000 – $120,000 + super</dd>
-        <dt>Reports to</dt>
-        <dd>Lead Product Designer</dd>
-        <dt>Location</dt>
-        <dd>Melbourne (Hawthorn), hybrid</dd>
-      </dl>
-      <img class="job-image" src="images/ux-designer.svg" width="240" height="160"
-           alt="Illustration of wireframe sketches with an accessibility symbol">
-      <p>
-        Design learning experiences that are simple, inclusive and enjoyable. You will research
-        how students and teachers use our tools, then design and test improvements with them,
-        including learners who use screen readers and other assistive technology.
-      </p>
-
-      <section class="job-detail">
-        <h3>Key responsibilities</h3>
-        <ul>
-          <li>Plan and run user research with students, teachers and parents.</li>
-          <li>Create wireframes, prototypes and final designs in Figma.</li>
-          <li>Keep our design system's colours, type and components accessible.</li>
-          <li>Run accessibility reviews before each release.</li>
-        </ul>
-      </section>
-
-      <section class="job-detail">
-        <h3>Requirements</h3>
-        <h4>Essential</h4>
-        <ol>
-          <li>3+ years of experience in UX or product design.</li>
-          <li>A portfolio showing your research and design process.</li>
-          <li>Sound knowledge of WCAG and inclusive design.</li>
-          <li>Clear written and spoken communication.</li>
-        </ol>
-        <h4>Preferable</h4>
-        <ul>
-          <li>Experience designing for education or young people.</li>
-          <li>Basic HTML and CSS skills.</li>
-          <li>A current Working with Children Check.</li>
-        </ul>
-      </section>
-    </section>
-
+<?php endforeach; ?>
     <!-- Aboriginal and Torres Strait Islander inclusive employment statement (required site element) -->
     <section class="inclusion" aria-labelledby="inclusion-title">
       <h2 id="inclusion-title">Inclusive Employment</h2>
@@ -197,11 +200,6 @@
     </section>
   </main>
 
-  <!-- Common footer -->
-  <footer class="site-footer">
-    <p><a href="https://cos10026-2026-w03.atlassian.net/jira/software/projects/CAWPP1/boards/2/backlog">Jira</a></p>
-    <p><a href="https://github.com/Minh1Tuan/Group-Assessment-Project">Github</a></p>
-    <p>Contact: <a href="mailto:LearnLoop@gmail.com">LearnLoop@gmail.com</a></p>
-  </footer>
+  <?php include "footer.inc"; ?>
 </body>
 </html>

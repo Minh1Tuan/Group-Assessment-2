@@ -214,6 +214,51 @@ nav a[aria-current="page"] {
   margin: 0 0 1rem 1rem;
 }
 
+/* Job search bar (jobs.php) */
+.job-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.job-search label {
+  font-weight: bold;
+}
+
+.job-search input {
+  flex: 1 1 14rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--primary);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.job-search button {
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  font: inherit;
+  cursor: pointer;
+}
+
+.job-search button:hover {
+  background-color: var(--dark);
+}
+
+.job-search input:focus-visible,
+.job-search button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.job-message {
+  font-weight: bold;
+}
+
 /* Inclusive employment statement */
 .inclusion {
   clear: both;
