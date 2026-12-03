@@ -9,7 +9,7 @@
                session id regeneration, lockout after repeated failures,
                one identical error message for every failed login.
   Acknowledgements:
-    - Drafted with help from Claude (Anthropic GenAI), then reviewed and edited by the author.
+    - Drafted with help from Claude.
 */
 require_once "auth.inc";
 require_once "db_connect.inc";
