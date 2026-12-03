@@ -1,11 +1,19 @@
+<?php
+/*
+  File:        apply.php
+  Project:     COS10026 Assessment – Applied Web Project Part 2
+  Company:     LearnLoop (G04 – Educational Technology)
+  Author:      Vo Nguyen Trung Nhan (106681032)
+  Description: Job application form for current vacancies, submitting to process_eoi.php.
+*/
+$current_page = "apply";
+$page_title   = "Job Application | Group 2 Assessment";
+$extra_css    = "";
+$description  = "Apply for open positions at Group 2 Assessment.";
+$keywords     = "Group 2 Assessment, Job Application, Apply, EdTech";
+$author       = "Vo Nguyen Trung Nhan";
+?>
 <!DOCTYPE html>
-<!--
-  File:         apply.php
-  Project:      COS10026 Assessment 2 – Applied Web Project Part 1
-  Company:      Group 2 Assessment (G04 – Educational Technology)
-  Author:       Vo Nguyen Trung Nhan (106681032)
-  Description:  Job application form for current vacancies.
--->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -13,8 +21,11 @@
   <meta name="description" content="Apply for open positions at Group 2 Assessment.">
   <meta name="keywords" content="Group 2 Assessment, Job Application, Apply, EdTech">
   <meta name="author" content="Nguyen Minh Tuan">
-  <title>Job Application | Group 2 Assessment</title>
+  <title><?php echo htmlspecialchars($page_title, ENT_QUOTES, "UTF-8"); ?></title>
   <link rel="stylesheet" href="styles/styles.css">
+  <?php if ($extra_css !== ""): ?>
+  <link rel="stylesheet" href="<?php echo htmlspecialchars($extra_css, ENT_QUOTES, "UTF-8"); ?>">
+<?php endif; ?>
 </head>
 
 <body>
@@ -43,7 +54,7 @@
     </p>
 
     <!-- Application Form -->
-    <form action="https://mercury.swin.edu.au/itread/postform.php" method="post" class="application-form">
+    <form action="process_eoi.php" method="post" class="application-form" novalidate>
       
       <div class="form">
         <label for="jobref"> Job Reference Number(*)</label>
@@ -51,9 +62,6 @@
         type="text"
         id="jobref"
         name="jobref"
-        required
-        minlength="5"
-        maxlength="5"
         placeholder="00000"
         >
     </div>
@@ -63,8 +71,6 @@
         type="text"
         id="firstname"
         name="firstname"
-        required
-        maxlength="20"
         placeholder="Cristiano">
     </div>
 
@@ -74,8 +80,6 @@
         type="text"
         id="lastname"
         name="lastname"
-        required
-        maxlength="20"
         placeholder="Ronaldo">
     </div>
     <div class="formrow">
@@ -85,8 +89,7 @@
         <input
         type="date"
         id="dayofbirth"
-        name="dayofbirth"
-        required>
+        name="dayofbirth">
     </div>
 
     <fieldset class="form">
@@ -109,8 +112,6 @@
         type="text"
         id="streetaddress"
         name="streetaddress"
-        required
-        maxlength="40"
         placeholder="Enter street address">
     </div>
     <div class="form">
@@ -119,16 +120,14 @@
         <input
         type="text"
         id="suburb/town"
-        name="suburb/town"
-        required
-        maxlength="40"
+        name="suburb"
         placeholder="Your Suburb/Town">
     </div>
     
     <div class="form">
 
         <label for="state">State(*)</label>
-        <select name="state" id="state" required>
+        <select name="state" id="state" >
             <option value="">Select State</option>
             <option value="VIC">VIC</option>
             <option value="NSW">NSW</option>
@@ -147,9 +146,6 @@
             type="text"
             id="postcode"
             name="postcode"
-            required
-            minlength="4"
-            maxlength="4"
             placeholder="Your Postcode">
         </div>
     </div>
@@ -160,8 +156,6 @@
             type="email"
             id="email"
             name="email"
-            required
-            maxlength="40"
             placeholder="example@email.com">
         </div>
 
@@ -171,26 +165,23 @@
             type="text"
             id="phonenumber"
             name="phonenumber"
-            required
-            minlength="8"
-            maxlength="12"
             placeholder="123456789">
         </div>
 
         <fieldset class="form">
             <legend>Skills</legend>
             <div class="skills">
-                <label><input type="checkbox" id="skill1" value="skill1">HTML5 / CSS3</label>
-                <label><input type="checkbox" id="skill2" value="skill2">JavaScript</label>
-                <label><input type="checkbox" id="skill3" value="skill3">Web Accessibility</label>
-                <label><input type="checkbox" id="skill4" value="skill4">Git & Jira</label>
+                <label><input type="checkbox" id="skill1" value="HTML5 / CSS3">HTML5 / CSS3</label>
+                <label><input type="checkbox" id="skill2" value="JavaScript">JavaScript</label>
+                <label><input type="checkbox" id="skill3" value="Web Accessibility">Web Accessibility</label>
+                <label><input type="checkbox" id="skill4" value="Git & Jira">Git & Jira</label>
             </div>
         </fieldset>
 
         <fieldset class="form">
             <legend>Other Information</legend>
             <div class="form">
-                <textarea id="otherinfo" name="otherinfo" row="10" placeholder="Enter your other information"></textarea>
+                <textarea id="otherinfo" name="otherinfo" rows="10" placeholder="Enter your other information"></textarea>
             </div>
         </fieldset>
 
