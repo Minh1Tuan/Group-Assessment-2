@@ -1,15 +1,20 @@
-<!DOCTYPE html>
-<!--
+<?php
+/*
   File:        index.php
-  Project:     COS10026 Assessment 2 – Applied Web Project Part 1
+  Project:     COS10026 Assessment 2 – Applied Web Project Part 2
   Company:     Group 2 Assessment (G04 – Educational Technology)
   Author:      Tran Dang Le Quan (106215761)
   Description: Homepage introducing LearnLoop, with company logo, name, slogan,
                description, hero image, open positions table and job search box.
+               The search box sends the keyword (q) to jobs.php, which queries the database.
   Acknowledgements:
     - Page structure and content drafted with help from Claude Sonnet 5.5 (Anthropic GenAI), then reviewed and edited by the author.
+    - Part 2: conversion to the shared header.inc / footer.inc includes done with help from Claude (Anthropic GenAI), then reviewed and edited by the author.
     - Company details (LearnLoop, Melbourne studio, open positions) are fictional and created for this assignment.
--->
+*/
+$current_page = "index";
+?>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -28,22 +33,9 @@
     </style>
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="site-header">
-        <p class="brand">
-            <img src="images/brandicon.png" alt="LearnLoop logo" >
-        </p>
-        <nav>
-            <ul>
-                <li><a href="index.php" aria-current="page">Home</a></li>
-                <li><a href="jobs.php" >Jobs</a></li>
-                <li><a href="apply.php">Apply</a></li>
-                <li><a href="about.php">About Us</a></li>
-            </ul>
-        </nav>
-    </header>
+    <?php include "header.inc"; ?>
 
-    <main id="main-content">
+    <main id="main" class="home-page">
 
         <!-- Hero section -->
         <section class="hero" id="hero">
@@ -149,10 +141,6 @@
         </section>
     </main>
 
-    <footer class="site-footer" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem; text-align: center;">
-        <p style="margin: 0;"><a href="https://cos10026-2026-w03.atlassian.net/jira/software/projects/CAWPP1/boards/2/backlog">Jira</a></p>
-        <p style="margin: 0;"><a href="https://github.com/Minh1Tuan/Group-Assessment-Project">Github</a></p>
-        <p style="margin: 0;">Contact: <a href="mailto:LearnLoop@gmail.com">LearnLoop@gmail.com</a></p>
-    </footer>
+    <?php include "footer.inc"; ?>
 </body>
 </html>
