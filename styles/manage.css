@@ -1,0 +1,205 @@
+/*
+  File:        manage.css
+  Project:     COS10026 Assessment – Applied Web Project Part 2
+  Company:     LearnLoop (G04 – Educational Technology)
+  Author:      Nguyen Minh Kiet (104972679)
+  Description: Styles for the HR manager page (manage.php). Loaded after styles.css.
+*/
+
+.manage-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.manage-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.manage-top h1 {
+  margin: 0;
+}
+
+.manage-top p {
+  margin: 0;
+  margin-left: auto;
+}
+
+.panel {
+  border: 1px solid #C9D6D9;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  background-color: #F5FAFB;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.panel-danger {
+  border-color: #B42318;
+  background-color: #FFF5F4;
+}
+
+.hint {
+  margin-top: 0;
+  color: #3A4A4F;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 800px) {
+  .two-col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem 1rem;
+  align-items: end;
+}
+
+.stack-form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 320px;
+}
+
+.manage-page label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.manage-page input[type="text"],
+.manage-page input[type="number"],
+.manage-page select {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #6B7C80;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.manage-page input:focus-visible,
+.manage-page select:focus-visible,
+.manage-page button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.manage-page button {
+  padding: 0.55rem 1.1rem;
+  border: 0;
+  border-radius: 6px;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.manage-page button:hover {
+  background-color: var(--dark);
+}
+
+.manage-page .btn-danger {
+  background-color: #B42318;
+}
+
+.manage-page .btn-danger:hover {
+  background-color: #8A1B12;
+}
+
+.manage-page .btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.manage-page .btn-secondary:hover {
+  background-color: #E6F1F3;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-weight: bold;
+  border: 1px solid;
+}
+
+.notice-success {
+  background-color: #E8F6EC;
+  color: #0B5D2A;
+  border-color: #0B5D2A;
+}
+
+.notice-error {
+  background-color: #FDECEA;
+  color: #8A1B12;
+  border-color: #8A1B12;
+}
+
+/* Wide table scrolls inside its own box so the page itself never scrolls sideways */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.eoi-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 1000px;
+  font-size: 0.9rem;
+}
+
+.eoi-table caption {
+  text-align: left;
+  padding-bottom: 0.5rem;
+  color: #3A4A4F;
+}
+
+.eoi-table th,
+.eoi-table td {
+  border: 1px solid #C9D6D9;
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.eoi-table thead th {
+  background-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.eoi-table tbody tr:nth-child(even) {
+  background-color: #F5FAFB;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.status-new     { background-color: #E6F1F3; color: #073F4A; }
+.status-current { background-color: #FFF4E0; color: #7A4A00; }
+.status-final   { background-color: #E8F6EC; color: #0B5D2A; }
