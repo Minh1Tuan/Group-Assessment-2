@@ -6,6 +6,7 @@
   Author:      Vo Nguyen Trung Nhan (106681032)
   Description: Job application form for current vacancies, submitting to process_eoi.php.
 */
+require_once "auth.inc";
 $current_page = "apply";
 $page_title   = "Job Application | Group 2 Assessment";
 $extra_css    = "";
@@ -30,22 +31,7 @@ $author       = "Vo Nguyen Trung Nhan";
 </head>
 
 <body>
-  <!-- Skip link for accessibility -->
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <header class="site-header">
-    <p class="brand"><a href="index.php"><img src="images/brandicon.png" alt="LearnLoop home"></a></p>
-    <!-- Common navigation menu -->
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="index.php">Home</a></li>
-        <li><a href="jobs.php">Jobs</a></li>
-        <li><a href="apply.php" aria-current="page">Apply</a></li>
-        <li><a href="about.php">About Us</a></li>
-        <li><a href="login.php">Login</a></li>
-      </ul>
-    </nav>
-  </header>
+  <?php include "header.inc"; ?>
 
   <main id="main" class="apply-page">
     <div class="form-container">
