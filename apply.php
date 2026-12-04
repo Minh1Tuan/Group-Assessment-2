@@ -26,6 +26,7 @@ $author       = "Vo Nguyen Trung Nhan";
   <?php if ($extra_css !== ""): ?>
   <link rel="stylesheet" href="<?php echo htmlspecialchars($extra_css, ENT_QUOTES, "UTF-8"); ?>">
 <?php endif; ?>
+<link rel="icon" href="images/favicon.jpg">
 </head>
 
 <body>
