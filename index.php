@@ -12,7 +12,8 @@
     - Part 2: conversion to the shared header.inc / footer.inc includes done with help from Claude (Anthropic GenAI), then reviewed and edited by the author.
     - Company details (LearnLoop, Melbourne studio, open positions) are fictional and created for this assignment.
 */
-$current_page = "index";
+require_once "auth.inc";
+$current_page = "index";   // highlights "Home" in nav.inc
 ?>
 <!DOCTYPE html>
 <html lang="en">

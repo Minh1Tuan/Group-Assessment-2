@@ -1,7 +1,43 @@
+<?php
+require_once "auth.inc";
+require_once "db_connect.inc";
+$current_page = "about";
+// Fill in the tutor's name here. While it is empty, the Tutor line is not shown.
+$tutor_name = "";
+
+function e($text): string
+{
+    return htmlspecialchars((string) $text, ENT_QUOTES, "UTF-8");
+}
+
+// Initials for the avatar: first letter of the first and last word of the name
+function initials(string $name): string
+{
+    $words = preg_split("/\\s+/u", trim($name));
+    $first = mb_strtoupper(mb_substr($words[0], 0, 1));
+    $last  = mb_strtoupper(mb_substr($words[count($words) - 1], 0, 1));
+    return count($words) > 1 ? $first . $last : $first;
+}
+
+$members  = [];
+$db_error = false;
+try {
+    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+    $conn = db_connect();
+    if (!$conn) {
+        throw new mysqli_sql_exception("No database connection");
+    }
+    $members = $conn->query("SELECT * FROM about ORDER BY id")->fetch_all(MYSQLI_ASSOC);
+    $conn->close();
+} catch (mysqli_sql_exception $ex) {
+    error_log("about.php error: " . $ex->getMessage());
+    $db_error = true;
+}
+?>
 <!DOCTYPE html>
 <!--
   File:         about.php
-  Project:      COS10026 Assessment 2 – Applied Web Project Part 1
+  Project:      COS10026 Assessment 2 – Applied Web Project Part 2
   Company:      LearnLoop (Group 2 Assessment, G04 – Educational Technology)
   Author:       Nguyen Minh Kiet (104972679)
   Description:  About Us page: the group, each member's role and contributions,
@@ -25,22 +61,7 @@
 </head>
 
 <body>
-  <!-- Skip link lets keyboard and screen reader users jump past the menu -->
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <header class="site-header">
-    <p class="brand"><a href="index.php"><img src="images/brandicon.png" alt="LearnLoop home"></a></p>
-    <!-- Common navigation menu (same on every page) -->
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="index.php">Home</a></li>
-        <li><a href="jobs.php">Jobs</a></li>
-        <li><a href="apply.php">Apply</a></li>
-        <li><a href="about.php" aria-current="page">About Us</a></li>
-      </ul>
-    </nav>
-  </header>
-
+<?php include "header.inc"; ?>
   <main id="main" class="about-page">
 
     <h1>About Us</h1>
@@ -74,11 +95,13 @@
           <dt>Theme</dt>
           <dd>Educational Technology</dd>
           <dt>Unit</dt>
-          <dd>COS10026, Applied Web Project Part 1</dd>
+          <dd>COS10026, Applied Web Project Part 2</dd>
           <dt>Class</dt>
           <dd>Saturday morning</dd>
+<?php if ($tutor_name !== ""): ?>
           <dt>Tutor</dt>
-          <dd>[Tutor name]</dd>
+          <dd><?php echo e($tutor_name); ?></dd>
+<?php endif; ?>
         </dl>
       </aside>
     </section>
@@ -86,31 +109,19 @@
     <!-- Team members -->
     <section class="team" aria-labelledby="team-heading">
       <h2 id="team-heading">Meet the team</h2>
+<?php if ($db_error): ?>
+      <p role="alert">The team details are unavailable right now. Please try again later.</p>
+<?php endif; ?>
       <ul class="team-list">
+<?php foreach ($members as $m): ?>
         <li class="member">
-          <span class="avatar" aria-hidden="true">NT</span>
-          <h3>Nguyễn Minh Tuấn</h3>
-          <p class="student-id">Student ID 105943126</p>
-          <p>Backend and the Jobs page: position descriptions, salary ranges and the inclusive employment statement. Owns the GitHub repository.</p>
+          <span class="avatar" aria-hidden="true"><?php echo e(initials($m["member_name"])); ?></span>
+          <h3><?php echo e($m["member_name"]); ?></h3>
+          <p class="student-id">Student ID <?php echo e($m["student_id"]); ?></p>
+          <p><strong>Part 1:</strong> <?php echo e($m["part1_contribution"]); ?></p>
+          <p><strong>Part 2:</strong> <?php echo e($m["part2_contribution"]); ?></p>
         </li>
-        <li class="member">
-          <span class="avatar" aria-hidden="true">TQ</span>
-          <h3>Trần Đặng Lê Quân</h3>
-          <p class="student-id">Student ID 106215761</p>
-          <p>Home page and group submissions. Built the hero section, open positions table, job search box and the Acknowledgement of Country.</p>
-        </li>
-        <li class="member">
-          <span class="avatar" aria-hidden="true">VN</span>
-          <h3>Võ Nguyễn Trung Nhân</h3>
-          <p class="student-id">Student ID 106681032</p>
-          <p>Apply page: the application form with required fields and input validation.</p>
-        </li>
-        <li class="member">
-          <span class="avatar" aria-hidden="true">NK</span>
-          <h3>Nguyễn Minh Kiệt</h3>
-          <p class="student-id">Student ID 104972679</p>
-          <p>Group details (this About Us page) and the questions we post on the Canvas discussion board.</p>
-        </li>
+<?php endforeach; ?>
       </ul>
     </section>
 
@@ -129,30 +140,18 @@
             </tr>
           </thead>
           <tbody>
+<?php foreach ($members as $m): ?>
             <tr>
-              <th scope="row">Nguyễn Minh Tuấn</th>
-              <td>Backend, Jobs page</td>
-              <td><code>jobs.php</code></td>
-              <td><code>main</code></td>
+              <th scope="row"><?php echo e($m["member_name"]); ?></th>
+              <td><?php echo e($m["role"]); ?></td>
+              <td>
+<?php foreach (array_filter(array_map("trim", explode(",", $m["file_name"]))) as $file): ?>
+                <code><?php echo e($file); ?></code>
+<?php endforeach; ?>
+              </td>
+              <td><code><?php echo e($m["branch"]); ?></code></td>
             </tr>
-            <tr>
-              <th scope="row">Trần Đặng Lê Quân</th>
-              <td>Home page, submissions</td>
-              <td><code>index.php</code></td>
-              <td><code>Quan</code></td>
-            </tr>
-            <tr>
-              <th scope="row">Võ Nguyễn Trung Nhân</th>
-              <td>Apply page</td>
-              <td><code>apply.php</code></td>
-              <td><code>nhan</code></td>
-            </tr>
-            <tr>
-              <th scope="row">Nguyễn Minh Kiệt</th>
-              <td>About Us, discussion board</td>
-              <td><code>about.php</code></td>
-              <td><code>Kiet</code></td>
-            </tr>
+<?php endforeach; ?>
           </tbody>
         </table>
       </div>
@@ -191,10 +190,6 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p><a href="https://cos10026-2026-w03.atlassian.net/jira/software/projects/CAWPP1/boards/2/backlog">Jira</a></p>
-    <p><a href="https://github.com/Minh1Tuan/Group-Assessment-Project">Github</a></p>
-    <p>Contact: <a href="mailto:LearnLoop@gmail.com">LearnLoop@gmail.com</a></p>
-  </footer>
+  <?php include "footer.inc"; ?>
 </body>
 </html>

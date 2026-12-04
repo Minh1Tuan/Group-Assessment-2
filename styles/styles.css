@@ -429,3 +429,77 @@ nav a[aria-current="page"] {
     box-shadow: 0 4px 6px rgba(217, 119, 6, 0.2); 
 }
 
+/* ===== USER MENU (login link / greeting dropdown in the nav) ===== */
+
+.user-menu {
+  position: relative;
+}
+
+.user-menu summary {
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  color: #FFFFFF;
+  cursor: pointer;
+  list-style: none;
+}
+
+.user-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.user-menu summary::after {
+  content: " \25BE";
+}
+
+.user-menu summary:hover,
+.user-menu[open] summary {
+  background-color: var(--dark);
+}
+
+.user-menu summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.user-menu-list {
+  position: absolute;
+  right: 0;
+  z-index: 10;
+  min-width: 11rem;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  list-style: none;
+  background-color: #FFFFFF;
+  border: 2px solid var(--dark);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.site-header .user-menu-list a,
+.user-menu-list button {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.site-header .user-menu-list a:hover,
+.user-menu-list button:hover {
+  background-color: #E4EFF1;
+  color: var(--dark);
+}
+
+.user-menu-list button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.user-menu-list form {
+  margin: 0;
+}

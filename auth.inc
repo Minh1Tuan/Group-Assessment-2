@@ -5,6 +5,8 @@
   Author:      Tran Dang Le Quan (106215761)
   Description: Shared login helpers: session setup, CSRF protection, the login check
                for manage.php, and the users table setup.
+  Acknowledgements:
+    - Drafted with help from Claude (Anthropic GenAI), then reviewed and edited by the author.
 */
 
 const SESSION_IDLE_LIMIT = 1800;
@@ -52,6 +54,15 @@ function is_logged_in(): bool
     }
     $_SESSION['last_activity'] = time();
     return true;
+}
+
+function current_username(): ?string
+{
+    if (!is_logged_in()) {
+        return null;
+    }
+    $name = (string) ($_SESSION['username'] ?? '');
+    return $name !== '' ? $name : null;
 }
 
 function require_login(): void
