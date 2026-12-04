@@ -73,6 +73,7 @@ $current_page = "jobs";
   <meta name="author" content="Nguyen Minh Tuan">
   <title>Careers | LearnLoop</title>
   <link rel="stylesheet" href="styles/styles.css">
+  <link rel="icon" href="images/favicon.jpg">
 
   <!-- Embedded CSS (page-specific): styles the reference number badge used only on this page -->
   <style>
