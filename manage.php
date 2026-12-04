@@ -29,7 +29,7 @@ if (!is_logged_in()) {
 $_SESSION["last_activity"] = time();
 
 // Escape text for safe output inside HTML
-function e($text): string
+function e(?string $text): string
 {
     return htmlspecialchars((string) $text, ENT_QUOTES, "UTF-8");
 }
