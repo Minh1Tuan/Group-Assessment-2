@@ -159,10 +159,10 @@ $author       = "Vo Nguyen Trung Nhan";
         <fieldset class="form">
             <legend>Skills</legend>
             <div class="skills">
-                <label><input type="checkbox" id="skill1" value="HTML5 / CSS3">HTML5 / CSS3</label>
-                <label><input type="checkbox" id="skill2" value="JavaScript">JavaScript</label>
-                <label><input type="checkbox" id="skill3" value="Web Accessibility">Web Accessibility</label>
-                <label><input type="checkbox" id="skill4" value="Git & Jira">Git & Jira</label>
+                <label><input type="checkbox" id="skill1" name="skills[]" value="HTML5 / CSS3">HTML5 / CSS3</label>
+                <label><input type="checkbox" id="skill2" name="skills[]" value="JavaScript">JavaScript</label>
+                <label><input type="checkbox" id="skill3" name="skills[]" value="Web Accessibility">Web Accessibility</label>
+                <label><input type="checkbox" id="skill4" name="skills[]" value="Git & Jira">Git & Jira</label>
             </div>
         </fieldset>
 
