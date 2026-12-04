@@ -173,8 +173,8 @@ try {
       <h2 id="workflow-heading">How we worked</h2>
       <ul>
         <li><strong>Communication:</strong> a Zalo group chat, plus in person at our Saturday class.</li>
-        <li><strong>Planning:</strong> tasks and deadlines tracked on our <a href="https://cos10026-2026-w03.atlassian.net/jira/software/projects/CAWPP1/boards/2/backlog">Jira board</a>.</li>
-        <li><strong>Code:</strong> HTML and CSS written in VS Code and shared through our <a href="https://github.com/Minh1Tuan/Group-Assessment-Project">GitHub repository</a>, one branch per member.</li>
+        <li><strong>Planning:</strong> tasks and deadlines agreed in our Task Distribution document and tracked through GitHub pull requests.</li>
+        <li><strong>Code:</strong> PHP, HTML and CSS written in VS Code and shared through our <a href="https://github.com/Minh1Tuan/Group-Assessment-2">GitHub repository</a>, one branch per member.</li>
         <li><strong>Accessibility:</strong> skip links, labelled form fields, table headings and colours that pass WCAG AA contrast.</li>
         <li><strong>AI use:</strong> we used generative AI to draft some page structure and styles. Each author reviewed and edited their own work, and the header comment in each file records this.</li>
       </ul>
