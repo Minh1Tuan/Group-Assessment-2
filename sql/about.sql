@@ -3,7 +3,7 @@
 -- Project:     COS10026 Assessment – Applied Web Project Part 2
 -- Author:      Nguyen Minh Kiet (104972679)
 -- Description: about table + seed data for the About Us page. Import it into
---              the shared database (learnloop_db) in phpMyAdmin. Tuan merges
+--              your local learnloop database in phpMyAdmin. Tuan merges
 --              it into the final database.sql.
 -- =====================================================================
 
@@ -30,11 +30,11 @@ VALUES
 ('Nguyễn Minh Tuấn', '105943126', 'Backend, Jobs page, repository owner',
  'Built the Jobs page: position descriptions, salary ranges and the inclusive employment statement. Owns the GitHub repository.',
  'Wrote the database settings and the shared connection function, created the jobs table, and rebuilt the Jobs page to load vacancies from the database with a prepared-statement search. Merged the final database.sql.',
- 'jobs.php, settings.php, db_connect.inc', 'main'),
+ 'jobs.php, search.php, settings.php, db_connect.inc, database.sql', 'main'),
 ('Trần Đặng Lê Quân', '106215761', 'Home page, includes, login',
  'Built the Home page and handled group submissions: hero section, open positions table, job search box and the Acknowledgement of Country.',
- 'Converted the pages to PHP with shared header, menu and footer includes, and built the manager login with password hashing, login attempt limiting, sessions and CSRF protection.',
- 'index.php, login.php, auth.inc', 'Quan'),
+ 'Converted the pages to PHP with shared header, menu and footer includes, and built the manager login and logout with password hashing, login attempt limiting, sessions and CSRF protection. Reviewed security and integrated the final site.',
+ 'header.inc, nav.inc, footer.inc, login.php, logout.php, auth.inc', 'Quan'),
 ('Võ Nguyễn Trung Nhân', '106681032', 'Apply page, EOI processing',
  'Built the Apply page: the application form with required fields and input validation.',
  'Fixed the application form and wrote process_eoi.php, which validates every field on the server and saves each application to the eoi table.',

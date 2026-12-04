@@ -7,7 +7,7 @@
   Description: HR manager page (login required). Managers can:
                  - list all EOIs, sorted by a chosen field
                  - search EOIs by job reference and/or applicant name
-                 - delete all EOIs for a job reference
+                 - delete all EOIs for a job reference (after a confirmation step)
                  - change the status of one EOI (New / Current / Final)
                Security: login check (auth.inc), prepared
                statements, ORDER BY whitelist, CSRF token on every POST form,
@@ -62,6 +62,7 @@ $sort_fields = [
 ];
 
 $db_error = false;
+$confirm  = null;   // set when a delete is waiting for the manager's confirmation
 $conn = db_connect();
 if (!$conn) {
     $db_error = true;
@@ -76,6 +77,28 @@ if (!$db_error && $_SERVER["REQUEST_METHOD"] === "POST") {
 
         $action = $_POST["action"] ?? "";
 
+        // Step 1 of deleting: show how many EOIs would go and ask for confirmation
+        if ($action === "confirm_delete") {
+            $jobref = text_param($_POST, "jobref");
+
+            if (!preg_match('/^[A-Za-z0-9]{5}$/', $jobref)) {
+                redirect_with_message("Job reference must be exactly 5 letters or numbers.", "error");
+            }
+
+            $stmt = $conn->prepare("SELECT COUNT(*) FROM eoi WHERE jobref = ?");
+            $stmt->bind_param("s", $jobref);
+            $stmt->execute();
+            $stmt->bind_result($how_many);
+            $stmt->fetch();
+            $stmt->close();
+
+            if ($how_many === 0) {
+                redirect_with_message("No EOIs found for job reference " . strtoupper($jobref) . ".", "error");
+            }
+            $confirm = ["jobref" => $jobref, "count" => $how_many];
+        }
+
+        // Step 2: only runs when the manager pressed the confirm button
         if ($action === "delete") {
             $jobref = text_param($_POST, "jobref");
 
@@ -126,7 +149,9 @@ if (!$db_error && $_SERVER["REQUEST_METHOD"] === "POST") {
             redirect_with_message("EOI #$eoi_number does not exist.", "error");
         }
 
-        redirect_with_message("Unknown action.", "error");
+        if ($confirm === null) {
+            redirect_with_message("Unknown action.", "error");
+        }
     } catch (mysqli_sql_exception $ex) {
         error_log("manage.php error: " . $ex->getMessage());
         redirect_with_message("Something went wrong while saving. Please try again.", "error");
@@ -211,17 +236,27 @@ $current_page = "";
   <main id="main" class="manage-page">
     <div class="manage-top">
       <h1>Manage Applications</h1>
-      <p>Logged in as <strong><?php echo e($_SESSION["username"] ?? "manager"); ?></strong></p>
-      <form action="logout.php" method="post">
-        <?php echo csrf_field(); ?>
-        <button type="submit" class="btn-secondary">Log out</button>
-      </form>
     </div>
 
 <?php if ($flash): ?>
     <p class="notice notice-<?php echo $flash["type"] === "success" ? "success" : "error"; ?>" role="status">
       <?php echo e($flash["text"]); ?>
     </p>
+<?php endif; ?>
+
+<?php if ($confirm): ?>
+    <section class="panel panel-danger" aria-labelledby="confirm-heading">
+      <h2 id="confirm-heading">Confirm delete</h2>
+      <p>This will permanently delete <strong><?php echo e($confirm["count"]); ?></strong> EOI(s) for job reference
+         <strong><?php echo e(strtoupper($confirm["jobref"])); ?></strong>. This cannot be undone.</p>
+      <form action="manage.php" method="post" class="stack-form">
+        <?php echo csrf_field(); ?>
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="jobref" value="<?php echo e($confirm["jobref"]); ?>">
+        <button type="submit" class="btn-danger">Yes, delete them</button>
+        <a href="manage.php">Cancel</a>
+      </form>
+    </section>
 <?php endif; ?>
 
 <?php if ($db_error): ?>
@@ -290,13 +325,12 @@ $current_page = "";
       <section class="panel panel-danger" aria-labelledby="delete-heading">
         <h2 id="delete-heading">Delete EOIs by job reference</h2>
         <p class="hint">Removes <strong>every</strong> EOI for that job. This cannot be undone.</p>
-        <form action="manage.php" method="post" class="stack-form"
-              onsubmit="return confirm('Delete ALL EOIs for this job reference? This cannot be undone.');">
+        <form action="manage.php" method="post" class="stack-form">
           <?php echo csrf_field(); ?>
-          <input type="hidden" name="action" value="delete">
+          <input type="hidden" name="action" value="confirm_delete">
           <label for="delete_jobref">Job reference</label>
           <input type="text" id="delete_jobref" name="jobref" maxlength="5" required placeholder="e.g. FED26">
-          <button type="submit" class="btn-danger">Delete EOIs</button>
+          <button type="submit" class="btn-danger">Delete EOIs&hellip;</button>
         </form>
       </section>
     </div>
