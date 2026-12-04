@@ -2,29 +2,24 @@
 /*
   File:        auth.inc
   Project:     COS10026 Assessment 2 – Applied Web Project Part 2
-  Description: Authentication helpers shared by login.php, logout.php and manage.php.
-               - starts the session with safe settings
-               - CSRF token helpers for every POST form
-               - require_login() guard (idle timeout of 30 minutes)
-               - ensure_users_table() creates the users table and seeds the marker account
-  Usage:       manage.php starts with:   require_once 'auth.inc';  require_login();
+  Author:      Tran Dang Le Quan (106215761)
+  Description: Shared login helpers: session setup, CSRF protection, the login check
+               for manage.php, and the users table setup.
 */
 
-const SESSION_IDLE_LIMIT = 1800; // seconds (30 minutes)
+const SESSION_IDLE_LIMIT = 1800;
 
 if (session_status() === PHP_SESSION_NONE) {
-    ini_set('session.use_strict_mode', '1');   // refuse session ids the server did not create
+    ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
     session_set_cookie_params([
         'lifetime' => 0,
         'path'     => '/',
-        'httponly' => true,       // JavaScript cannot read the session cookie
-        'samesite' => 'Strict',   // cookie is not sent on cross-site requests
+        'httponly' => true,
+        'samesite' => 'Strict',
     ]);
     session_start();
 }
-
-/* ---------- CSRF ---------- */
 
 function csrf_token(): string
 {
@@ -34,13 +29,11 @@ function csrf_token(): string
     return $_SESSION['csrf'];
 }
 
-/* Hidden input to place inside every <form method="post"> */
 function csrf_field(): string
 {
     return '<input type="hidden" name="csrf" value="' . csrf_token() . '">';
 }
 
-/* True only when the posted token matches the one stored in the session */
 function csrf_valid(): bool
 {
     $sent = $_POST['csrf'] ?? '';
@@ -48,8 +41,6 @@ function csrf_valid(): bool
         && isset($_SESSION['csrf'])
         && hash_equals($_SESSION['csrf'], $sent);
 }
-
-/* ---------- Login guard ---------- */
 
 function is_logged_in(): bool
 {
@@ -63,7 +54,6 @@ function is_logged_in(): bool
     return true;
 }
 
-/* Call at the very top of manage.php, before any output */
 function require_login(): void
 {
     if (!is_logged_in()) {
@@ -73,14 +63,6 @@ function require_login(): void
     }
 }
 
-/* ---------- users table ---------- */
-
-/*
-  Creates the users table if it does not exist, and seeds the marker account
-  (admin / admin) when the table is empty. The password is stored as a bcrypt
-  hash from password_hash(), never as plain text.
-  NOTE: admin/admin exists only for marking. Change it before any real use.
-*/
 function ensure_users_table(mysqli $conn): void
 {
     mysqli_query($conn, "CREATE TABLE IF NOT EXISTS users (
