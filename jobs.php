@@ -45,7 +45,8 @@ try {
         $result = $conn->query("SELECT * FROM jobs ORDER BY job_ref");
     } else {
         // Prepared statement: the search text is never pasted into the SQL
-        $like = "%" . $search . "%";
+        // Escape LIKE wildcards so "%" and "_" are searched as plain characters
+        $like = "%" . addcslashes($search, "%_\\") . "%";
         $stmt = $conn->prepare(
             "SELECT * FROM jobs
              WHERE job_ref LIKE ? OR title LIKE ? OR location LIKE ? OR reports_to LIKE ?
