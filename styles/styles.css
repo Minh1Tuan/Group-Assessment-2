@@ -1,0 +1,505 @@
+/*
+  File:    styles.css
+  Project: COS10026 Assessment 2 – Group 2 Assessment
+  Order:   shared styles, jobs.php styles, responsive rules
+*/
+
+/* ===== SHARED: colours and base ===== */
+
+/* Colour variables (all pass WCAG AA contrast) */
+:root {
+  --primary: #0B5C6B;
+  --dark: #073F4A;
+  --accent: #C77700;
+}
+
+/* Universal selector: width includes padding and border */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.6 "Segoe UI", Arial, sans-serif;
+  color: #1E1E1E;
+  background-color: #FFFFFF;
+}
+
+/* Grouped selector: headings and links share the teal colour */
+h1, h2, h3, h4, a {
+  color: var(--primary);
+}
+
+/* Accessibility: visible outline for keyboard users */
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link: hidden off-screen until focused */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  padding: 0.5rem 1rem;
+  background-color: var(--dark);
+  color: #FFFFFF;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* ===== SHARED: header, menu and footer ===== */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary);
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+/* Logo image in the header */
+.brand img {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+
+/* Descendant selector: white links in the header */
+.site-header a {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+/* Child selector: the list directly inside nav */
+nav > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+}
+
+nav a:hover {
+  background-color: var(--dark);
+}
+
+/* Attribute selector: highlights the current page */
+nav a[aria-current="page"] {
+  background-color: #FFFFFF;
+  color: var(--primary);
+}
+
+.site-footer {
+  clear: both;
+  padding: 1rem;
+  background-color: var(--dark);
+  color: #FFFFFF;
+  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: #FFFFFF;
+}
+
+/* ===== JOBS PAGE (jobs.php) ===== */
+
+/* ID selector: centre the page content */
+#main.jobs-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem;
+}
+
+/* Required: aside floated right, 25% width, margin, padding and border */
+.jobs-aside {
+  float: right;
+  width: 25%;
+  margin: 0 0 1.5rem 1.5rem;
+  padding: 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background-color: #FFF9EF;
+}
+
+/* Remove the gap above the first heading in each box */
+.jobs-aside h2,
+.job h2,
+.inclusion h2 {
+  margin-top: 0;
+}
+
+/* Job card: overflow stops it sliding under the floated aside */
+.job {
+  overflow: hidden;
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 6px solid var(--primary);
+  background-color: #F2F7F8;
+}
+
+/* Job details as a two-column grid: label | value */
+.job-meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.job-meta dt {
+  font-weight: bold;
+}
+
+.job-meta dd {
+  margin: 0;
+}
+
+.job-detail h3 {
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Pseudo-class: stripe every second list item */
+.job-detail ul li:nth-child(even) {
+  background-color: #E4EFF1;
+}
+
+/* Pseudo-element: amber triangle before each h4 */
+.job-detail h4::before {
+  content: "\25B8 ";
+  color: var(--accent);
+}
+
+/* Images shrink to fit small screens */
+.jobs-banner img,
+.job-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.jobs-banner {
+  margin: 0 0 1.5rem;
+}
+
+.jobs-banner figcaption {
+  font-size: 0.9rem;
+  color: #4A4A4A;
+}
+
+.job-image {
+  float: right;
+  margin: 0 0 1rem 1rem;
+}
+
+/* Job search bar (jobs.php) */
+.job-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.job-search label {
+  font-weight: bold;
+}
+
+.job-search input {
+  flex: 1 1 14rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--primary);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.job-search button {
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  font: inherit;
+  cursor: pointer;
+}
+
+.job-search button:hover {
+  background-color: var(--dark);
+}
+
+.job-search input:focus-visible,
+.job-search button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.job-message {
+  font-weight: bold;
+}
+
+/* Inclusive employment statement */
+.inclusion {
+  clear: both;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablets and phones: stop floating, stack the header */
+@media screen and (max-width: 768px) {
+  .jobs-aside,
+  .job-image {
+    float: none;
+    width: auto;
+    margin: 0 0 1.5rem;
+  }
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Small phones: job details in one column */
+@media screen and (max-width: 480px) {
+  .job-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Accessibility: respect the reduced-motion setting */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+
+/* nhan css apply */
+
+.form-container {
+
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    
+    box-shadow: 0 4px 12px #0369a1 ;
+    border-radius: 8px;
+   
+    
+}
+
+.form-container h1{
+  font-size: 26px;
+    color: #0369a1;            
+    padding-bottom: 12px;      
+    margin-bottom: 20px;       
+    border-bottom: 3px solid #0369a1; 
+    text-align: center;
+}
+
+.intro {
+  text-align: center;
+  font-weight: bold;
+  background-color: #dba655;
+  border: 1px solid #e8decb;
+  border-radius: 8px;
+}
+
+.form {
+    display:grid;
+    grid-template-columns: 1fr;
+
+    margin-bottom: 20px;
+
+
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 10px;
+}
+
+
+
+
+.form input{
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+
+.form:focus-within {      
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+}
+
+
+
+.form > label{
+     display: inline-block;
+    justify-self: start;       
+    
+    background-color: #0369a1 ;  
+    color: white;             
+    font-size: 13px;
+    font-weight: 700;
+    
+    padding: 6px 12px;          
+    border: 1px solid #bae6fd;  
+    border-radius: 6px;         
+    
+    letter-spacing: 0.3px;
+    
+}
+
+.form legend {
+  display: inline-block;
+    justify-self: start;        
+    
+    background-color: #0369a1;  
+    color: white;             
+    font-size: 13px;
+    font-weight: 700;
+    
+    padding: 6px 12px;          
+    border: 1px solid #bae6fd;  
+    border-radius: 6px;         
+    
+    letter-spacing: 0.3px;
+}
+
+.formrow {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 16px;                     
+    margin-bottom: 20px;   
+    
+    background-color: white;  
+    border: 2px solid black;  
+    border-radius: 12px;
+    padding: 20px 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.03);        
+}
+
+.formrow .form {
+    margin-bottom: 0; 
+}
+
+.form-submit button[type="submit"] {
+    background-color: #dba655;  
+    color: white;             
+    font-size: 15px;
+    font-weight: 700;
+    padding: 12px 24px;         
+    border: none;               
+    border-radius: 8px;         
+    cursor: pointer;            
+    transition: all 0.2s ease;  
+    box-shadow: 0 4px 6px rgba(217, 119, 6, 0.2); 
+}
+
+/* ===== USER MENU (login link / greeting dropdown in the nav) ===== */
+
+.user-menu {
+  position: relative;
+}
+
+.user-menu summary {
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  color: #FFFFFF;
+  cursor: pointer;
+  list-style: none;
+}
+
+.user-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.user-menu summary::after {
+  content: " \25BE";
+}
+
+.user-menu summary:hover,
+.user-menu[open] summary {
+  background-color: var(--dark);
+}
+
+.user-menu summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.user-menu-list {
+  position: absolute;
+  right: 0;
+  z-index: 10;
+  min-width: 11rem;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  list-style: none;
+  background-color: #FFFFFF;
+  border: 2px solid var(--dark);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.site-header .user-menu-list a,
+.user-menu-list button {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.site-header .user-menu-list a:hover,
+.user-menu-list button:hover {
+  background-color: #E4EFF1;
+  color: var(--dark);
+}
+
+.user-menu-list button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.user-menu-list form {
+  margin: 0;
+}
