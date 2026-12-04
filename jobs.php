@@ -11,6 +11,7 @@
     - Salary ranges informed by publicly advertised Australian EdTech roles (e.g. SEEK, 2026).
 */
 require_once "db_connect.inc";
+require_once "auth.inc";
 
 // Escape text for safe output inside HTML
 function e(string $text): string
@@ -44,8 +45,7 @@ try {
         $result = $conn->query("SELECT * FROM jobs ORDER BY job_ref");
     } else {
         // Prepared statement: the search text is never pasted into the SQL
-        // Escape LIKE wildcards so "%" and "_" are searched as plain characters
-        $like = "%" . addcslashes($search, "%_\\") . "%";
+        $like = "%" . $search . "%";
         $stmt = $conn->prepare(
             "SELECT * FROM jobs
              WHERE job_ref LIKE ? OR title LIKE ? OR location LIKE ? OR reports_to LIKE ?

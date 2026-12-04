@@ -23,7 +23,7 @@ SET NAMES utf8mb4;
 
 
 -- ---------------------------------------------------------------------
--- 1. jobs  (from sql/jobs.sql, Nguyen Minh Tuan)
+-- 1. jobs  (from jobs.sql)
 -- ---------------------------------------------------------------------
 DROP TABLE IF EXISTS jobs;
 
@@ -91,64 +91,17 @@ A current Working with Children Check.'
 
 
 -- ---------------------------------------------------------------------
--- 2. eoi  (from sql/eoi.sql, Vo Nguyen Trung Nhan)
---    Expressions of Interest from apply.php / process_eoi.php.
+-- 2. TODO: paste teammate table file here (CREATE TABLE + seed data)
 -- ---------------------------------------------------------------------
-DROP TABLE IF EXISTS eoi;
-
-CREATE TABLE eoi (
-  EOInumber INT NOT NULL AUTO_INCREMENT,
-  jobref VARCHAR(10) NOT NULL,
-  firstname VARCHAR(20) NOT NULL,
-  lastname VARCHAR(20) NOT NULL,
-  dayofbirth DATE NOT NULL,
-  gender VARCHAR(10) NOT NULL,
-  streetaddress VARCHAR(40) NOT NULL,
-  suburb VARCHAR(40) NOT NULL,
-  state VARCHAR(10) NOT NULL,
-  postcode VARCHAR(10) NOT NULL,
-  email VARCHAR(100) NOT NULL,
-  phonenumber VARCHAR(20) NOT NULL,
-  skills VARCHAR(255) DEFAULT '',
-  otherinfo TEXT,
-  status ENUM('New', 'Current', 'Final') NOT NULL DEFAULT 'New',
-  PRIMARY KEY (EOInumber)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-INSERT INTO eoi (
-  jobref, firstname, lastname, dayofbirth, gender,
-  streetaddress, suburb, state, postcode, email,
-  phonenumber, skills, otherinfo, status
-) VALUES
-('FED26', 'Minh', 'Nguyen', '2003-05-14', 'Male', '12 Nguyen Hue', 'Melbourne', 'VIC', '3000', 'minh.nguyen@example.com', '0412345678', 'HTML, CSS, PHP', 'Experienced with accessible UI components.', 'New'),
-('UXD42', 'Lan', 'Tran', '2002-11-20', 'Female', '45 Flinders St', 'Sydney', 'NSW', '2000', 'lan.tran@example.com', '0423456789', 'Figma, Accessibility', 'Familiar with WCAG 2.2 AA auditing.', 'Current'),
-('FED26', 'Khoa', 'Le', '2004-02-08', 'Male', '88 Queen St', 'Brisbane', 'QLD', '4000', 'khoa.le@example.com', '0434567890', 'JavaScript, Git', 'Strong front-end debugging skills.', 'Final');
 
 
 -- ---------------------------------------------------------------------
--- 3. users  (from users.sql, Tran Dang Le Quan)
---    Manager login accounts. Passwords are bcrypt hashes; the marker
---    account is admin / admin.
+-- 3. TODO: paste teammate table file here (CREATE TABLE + seed data)
 -- ---------------------------------------------------------------------
-DROP TABLE IF EXISTS users;
-
-CREATE TABLE users (
-  user_id         INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  username        VARCHAR(50)  NOT NULL UNIQUE,
-  password_hash   VARCHAR(255) NOT NULL,
-  failed_attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
-  locked_until    DATETIME NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-INSERT INTO users (username, password_hash) VALUES
-('admin', '$2y$10$BrSfHOBxCiuVQ.PY38KYP.AkSlfCTFsbWWNcFcz1uO.l.ARWTtHjK'),
-('quan', '$2y$10$A8gxuBuA3E8IZ4W69/ne3.eQ44HKQUbXGkaaiQrlbZwirLbY9lqy2'),
-('tuan', '$2y$10$KLxclxPjMQjzxVGJv2qhUuUfNqhILYFQFQz3USs.O2GaaFMctcvgi'),
-('nhan', '$2y$10$HjLVy7x..EPiG8orRYysW.7IHHuzehrQxuG3DNiWzL54UikJIU6s6'),
-('kiet', '$2y$10$u0CHcZlBICPUrTH7LT3f/.PECtt2qf1eqMdLTyajfT48vG6EaTjYe');
 
 
 -- ---------------------------------------------------------------------
--- 4. about  (TODO: paste sql/about.sql from Nguyen Minh Kiet once PR #2
---    is merged: DROP TABLE IF EXISTS + CREATE TABLE + seed data)
+-- 4. TODO: paste teammate table file here (CREATE TABLE + seed data)
+--    Note: if a table has a FOREIGN KEY to jobs(job_ref), it must come
+--    after jobs, and be dropped before jobs (add its DROP above section 1).
 -- ---------------------------------------------------------------------
