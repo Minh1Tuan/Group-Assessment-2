@@ -1,5 +1,5 @@
 -- =====================================================================
--- File:        jobs.sql
+-- File:        sql/jobs.sql
 -- Project:     COS10026 Assessment – Applied Web Project Part 2
 -- Author:      Nguyen Minh Tuan (105943126)
 -- Description: jobs table + seed data (the two positions from the Part 1
